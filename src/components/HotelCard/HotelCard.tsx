@@ -1,10 +1,24 @@
-import type { Hotel } from '../../types/tour'
+import type { Hotel, FoodType, BookingParams } from '../../types/tour'
 
 type Props = {
   hotel: Hotel
+  booking: BookingParams
+  food: FoodType
 }
 
-export const HotelCard = ({ hotel }: Props) => {
+export const HotelCard = ({ hotel, booking, food }: Props) => {
+  const selectedFood = hotel.foodOptions.find((f) => f.type === food)
+
+  const pricePerNight =
+    selectedFood?.pricePerNight ?? hotel.foodOptions[0].pricePerNight
+
+  const totalPrice =
+    pricePerNight *
+    booking.nights *
+    (booking.adults * 1 +
+      booking.childrenUnder6 * 0.2 +
+      booking.childrenUnder18 * 0.5)
+
   return (
     <div className="border rounded-xl p-4 shadow flex flex-col gap-2">
       {/* Название отеля */}
@@ -29,6 +43,9 @@ export const HotelCard = ({ hotel }: Props) => {
           </div>
         ))}
       </div>
+
+      {/* Итоговая цена */}
+      <p className="font-bold mt-2">Total: {totalPrice}$</p>
     </div>
   )
 }

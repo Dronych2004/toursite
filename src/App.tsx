@@ -1,10 +1,10 @@
-import { HotelList } from './components/HotelList/HotelList'
+import Home from './pages/Home'
 
 function App() {
   return (
     <main>
+      <Home />
       {/* тут потом будет Router */}
-      <HotelList />
     </main>
   )
 }

@@ -54,3 +54,16 @@ export type Hotel = {
   stars: number
   foodOptions: FoodOption[]
 }
+
+export const COUNTRY_RESORTS = {
+  [COUNTRIES.EGYPT]: [RESORTS.HURGADA, RESORTS.SHARM],
+  [COUNTRIES.TURKEY]: [RESORTS.KEMER, RESORTS.BELEK, RESORTS.ANTALYA],
+  [COUNTRIES.CHINA]: [RESORTS.HAINAN, RESORTS.SANYA],
+} as const
+
+export type BookingParams = {
+  nights: number
+  adults: number
+  childrenUnder6: number
+  childrenUnder18: number
+}
