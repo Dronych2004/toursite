@@ -28,138 +28,158 @@ function Home() {
   }
 
   return (
-    <div className="p-4">
-      <div className="flex gap-4 mb-4 flex-wrap items-end">
-        {/* Страна */}
-        <div>
-          <label className="block text-sm font-medium mb-1">Страна</label>
-          <select
-            value={country}
-            onChange={(e) => {
-              setCountry(e.target.value as Country)
-              setResort('')
-            }}
-            className="border p-2 rounded"
-          >
-            <option value="">Все страны</option>
-            <option value={COUNTRIES.EGYPT}>Egypt</option>
-            <option value={COUNTRIES.TURKEY}>Turkey</option>
-            <option value={COUNTRIES.CHINA}>China</option>
-          </select>
-        </div>
+    <div className="min-h-screen bg-gray-100 p-6">
+      {/* Блок поиска - карточка с тенью */}
+      <div className="max-w-7xl mx-auto bg-white rounded-2xl shadow-xl p-6 mb-8">
+        <h1 className="text-2xl font-bold text-gray-800 mb-6">Поиск тура 🏖️</h1>
 
-        {/* Курорт */}
-        <div>
-          <label className="block text-sm font-medium mb-1">Курорт</label>
-          <select
-            value={resort}
-            onChange={(e) => setResort(e.target.value as Resort)}
-            className="border p-2 rounded"
-            disabled={!country}
-          >
-            <option value="">Все курорты</option>
-            {country &&
-              COUNTRY_RESORTS[country].map((res: Resort) => (
-                <option key={res} value={res}>
-                  {res}
-                </option>
-              ))}
-          </select>
-        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 items-end">
+          {/* Страна */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-1">
+              Страна
+            </label>
+            <select
+              value={country}
+              onChange={(e) => {
+                setCountry(e.target.value as Country)
+                setResort('')
+              }}
+              className="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+            >
+              <option value="">Все страны</option>
+              <option value={COUNTRIES.EGYPT}>Египет</option>
+              <option value={COUNTRIES.TURKEY}>Турция</option>
+              <option value={COUNTRIES.CHINA}>Китай</option>
+            </select>
+          </div>
 
-        {/* Звёздность */}
-        <div>
-          <label className="block text-sm font-medium mb-1">Звёздность</label>
-          <select
-            value={stars}
-            onChange={(e) => setStars(Number(e.target.value))}
-            className="border p-2 rounded"
-          >
-            <option value={0}>Любая</option>
-            <option value={5}>5⭐</option>
-            <option value={4}>4⭐+</option>
-            <option value={3}>3⭐+</option>
-          </select>
-        </div>
+          {/* Курорт */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-1">
+              Курорт
+            </label>
+            <select
+              value={resort}
+              onChange={(e) => setResort(e.target.value as Resort)}
+              className="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition disabled:bg-gray-100"
+              disabled={!country}
+            >
+              <option value="">Все курорты</option>
+              {country &&
+                COUNTRY_RESORTS[country].map((res: Resort) => (
+                  <option key={res} value={res}>
+                    {res}
+                  </option>
+                ))}
+            </select>
+          </div>
 
-        {/* Питание */}
-        <div>
-          <label className="block text-sm font-medium mb-1">Питание</label>
-          <select
-            value={food}
-            onChange={(e) => setFood(e.target.value as FoodType)}
-            className="border p-2 rounded bg-blue-50"
-          >
-            <option value="Breakfast">Только завтрак</option>
-            <option value="Half Board">Полупансион</option>
-            <option value="All Inclusive">Всё включено</option>
-          </select>
-        </div>
+          {/* Звёздность */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-1">
+              Звёздность
+            </label>
+            <select
+              value={stars}
+              onChange={(e) => setStars(Number(e.target.value))}
+              className="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+            >
+              <option value={0}>Любая</option>
+              <option value={5}>5⭐</option>
+              <option value={4}>4⭐+</option>
+              <option value={3}>3⭐+</option>
+            </select>
+          </div>
 
-        {/* Ночи */}
-        <div>
-          <label className="block text-sm font-medium mb-1">Ночей</label>
-          <input
-            type="number"
-            value={nights}
-            onChange={(e) => setNights(Number(e.target.value))}
-            min={1}
-            max={60}
-            className="border p-2 rounded w-24 bg-blue-50"
-          />
-        </div>
+          {/* Питание */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-1">
+              Питание
+            </label>
+            <select
+              value={food}
+              onChange={(e) => setFood(e.target.value as FoodType)}
+              className="w-full border border-gray-300 rounded-lg p-2 bg-blue-50 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+            >
+              <option value="Breakfast"> Только завтрак</option>
+              <option value="Half Board"> Полупансион</option>
+              <option value="All Inclusive"> Всё включено</option>
+            </select>
+          </div>
 
-        {/* Взрослые */}
-        <div>
-          <label className="block text-sm font-medium mb-1">Взрослые</label>
-          <input
-            type="number"
-            value={adults}
-            onChange={(e) => setAdults(Number(e.target.value))}
-            min={1}
-            max={10}
-            className="border p-2 rounded w-24 bg-blue-50"
-          />
-        </div>
+          {/* Ночи */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-1">
+              Ночей
+            </label>
+            <input
+              type="number"
+              value={nights}
+              onChange={(e) => setNights(Number(e.target.value))}
+              min={1}
+              max={60}
+              className="w-full border border-gray-300 rounded-lg p-2 bg-blue-50 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+            />
+          </div>
 
-        {/* Дети до 6 */}
-        <div>
-          <label className="block text-sm font-medium mb-1">
-            Дети до 6 лет
-          </label>
-          <input
-            type="number"
-            value={childrenUnder6}
-            onChange={(e) => setChildrenUnder6(Number(e.target.value))}
-            min={0}
-            max={5}
-            className="border p-2 rounded w-28"
-          />
-        </div>
+          {/* Взрослые */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-1">
+              Взрослые
+            </label>
+            <input
+              type="number"
+              value={adults}
+              onChange={(e) => setAdults(Number(e.target.value))}
+              min={1}
+              max={10}
+              className="w-full border border-gray-300 rounded-lg p-2 bg-blue-50 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+            />
+          </div>
 
-        {/* Дети до 18 */}
-        <div>
-          <label className="block text-sm font-medium mb-1">
-            Дети до 18 лет
-          </label>
-          <input
-            type="number"
-            value={childrenUnder18}
-            onChange={(e) => setChildrenUnder18(Number(e.target.value))}
-            min={0}
-            max={5}
-            className="border p-2 rounded w-28"
-          />
+          {/* Дети до 6 */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-1">
+              Дети до 6 лет
+            </label>
+            <input
+              type="number"
+              value={childrenUnder6}
+              onChange={(e) => setChildrenUnder6(Number(e.target.value))}
+              min={0}
+              max={5}
+              className="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+            />
+          </div>
+
+          {/* Дети до 18 */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-1">
+              Дети до 18 лет
+            </label>
+            <input
+              type="number"
+              value={childrenUnder18}
+              onChange={(e) => setChildrenUnder18(Number(e.target.value))}
+              min={0}
+              max={5}
+              className="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+            />
+          </div>
         </div>
       </div>
 
-      <HotelList
-        country={country}
-        resort={resort}
-        stars={stars}
-        food={food} // ← теперь всегда FoodType, не может быть ''
-        booking={booking}
-      />
+      {/* Список отелей */}
+      <div className="max-w-7xl mx-auto">
+        <HotelList
+          country={country}
+          resort={resort}
+          stars={stars}
+          food={food}
+          booking={booking}
+        />
+      </div>
     </div>
   )
 }
