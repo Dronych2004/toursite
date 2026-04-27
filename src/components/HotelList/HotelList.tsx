@@ -28,7 +28,7 @@ export const HotelList = ({ country, resort, stars, food, booking }: Props) => {
 
   // 2. Пагинация (state)
   const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(10)
+  const [pageSize, setPageSize] = useState(5)
 
   // 3. Сколько всего страниц
   const totalPages = Math.ceil(filteredHotels.length / pageSize)
@@ -77,7 +77,7 @@ export const HotelList = ({ country, resort, stars, food, booking }: Props) => {
       </div>
 
       {/* ===== ПАГИНАЦИЯ ===== */}
-      {totalPages > 1 && (
+      {filteredHotels.length > 0 && (
         <Pagination
           page={page}
           totalPages={totalPages}
